@@ -1,0 +1,1047 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>THE INDIANS | Official Rulebook</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #071426;
+  --card: #101f34;
+  --card2: #142740;
+  --white: #f4f7fc;
+  --muted: #aab9cc;
+  --saffron: #ff9933;
+  --green: #138808;
+  --blue: #42a5ff;
+  --border: rgba(255,255,255,.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 10% 10%, #123c6533, transparent 35%),
+    radial-gradient(circle at 90% 70%, #13880820, transparent 35%),
+    linear-gradient(135deg, #071426, #091b30);
+}
+
+.container {
+  width: min(1100px, 91%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7,20,38,.9);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  min-height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  font-weight: 900;
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--saffron); }
+
+.nav-actions {
+  display: flex;
+  gap: 9px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--card2);
+  color: white;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--saffron);
+}
+
+.btn-primary {
+  background: linear-gradient(110deg, #ff9933, #f36b21);
+  color: #101522;
+  border: none;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 85px 0 65px;
+  position: relative;
+}
+
+.flag-line {
+  width: 110px;
+  height: 5px;
+  border-radius: 10px;
+  margin: 0 auto 26px;
+  background: linear-gradient(
+    to right,
+    var(--saffron) 33.33%,
+    white 33.33% 66.66%,
+    var(--green) 66.66%
+  );
+  box-shadow: 0 0 20px #ff993344;
+}
+
+.badge {
+  display: inline-block;
+  border: 1px solid #ff993355;
+  color: var(--saffron);
+  background: #ff993310;
+  border-radius: 30px;
+  padding: 7px 16px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 23px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 9vw, 82px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.08;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, #ff9933, #fff, #56c75c);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 620px;
+  margin: 23px auto;
+  font-size: 17px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.hero-note {
+  margin-top: 38px;
+  font-size: 13px;
+  color: #8fa2b9;
+}
+
+/* SECTION */
+
+section { padding: 75px 0; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-heading small {
+  color: var(--saffron);
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px, 6vw, 43px);
+  font-weight: 900;
+  margin-top: 7px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 9px;
+}
+
+/* RULES */
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.rule-card {
+  background: linear-gradient(145deg, #142740, #0d1b2e);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.rule-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--accent, var(--saffron));
+}
+
+.rule-card:hover {
+  transform: translateY(-5px);
+  border-color: #ffffff33;
+  box-shadow: 0 15px 35px #0003;
+}
+
+.rule-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 15px;
+}
+
+.rule-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #ffffff0d;
+  font-size: 24px;
+}
+
+.rule-number {
+  color: var(--accent, var(--saffron));
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.rule-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.rule-card ul {
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+
+.rule-card li {
+  color: #bdc9d8;
+  font-size: 14px;
+  padding-left: 19px;
+  position: relative;
+}
+
+.rule-card li::before {
+  content: "✦";
+  color: var(--accent, var(--saffron));
+  position: absolute;
+  left: 0;
+}
+
+/* CONSEQUENCES */
+
+.consequence-box {
+  background: linear-gradient(120deg, #142740, #102b35);
+  border: 1px solid #ffffff16;
+  border-radius: 23px;
+  padding: 30px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.steps {
+  display: grid;
+  gap: 13px;
+  margin-top: 22px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff08;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.step-number {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #ff993322;
+  color: var(--saffron);
+  font-weight: 900;
+}
+
+.step p { color: #c6d1df; font-size: 14px; }
+
+/* CODE */
+
+.code-box {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+  border: 1px solid #ffffff17;
+  border-radius: 25px;
+  padding: 35px 20px;
+  background: linear-gradient(145deg, #13283c, #101c30);
+}
+
+.code-items {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.code-item {
+  border: 1px solid #ffffff16;
+  background: #ffffff08;
+  border-radius: 14px;
+  padding: 12px 17px;
+  font-weight: 700;
+}
+
+/* ADMIN */
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 760px;
+  margin: auto;
+}
+
+.admin-card {
+  text-align: center;
+  padding: 30px 20px;
+  border-radius: 23px;
+  background: linear-gradient(145deg, #172b43, #0d1c30);
+  border: 1px solid var(--border);
+  transition: .3s;
+}
+
+.admin-card:hover { transform: translateY(-6px); }
+
+.admin-avatar {
+  width: 83px;
+  height: 83px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 17px;
+  border-radius: 50%;
+  font-size: 34px;
+  background: linear-gradient(135deg, #ff9933, #138808);
+  border: 4px solid #ffffff20;
+}
+
+.admin-card h3 { font-size: 23px; }
+
+.admin-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.admin-label {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 6px 12px;
+  background: #ff993322;
+  color: var(--saffron);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* FINAL MESSAGE */
+
+.final-card {
+  text-align: center;
+  padding: 55px 25px;
+  border-radius: 27px;
+  background:
+    linear-gradient(135deg, #ff993315, transparent 40%),
+    linear-gradient(315deg, #13880822, transparent 40%),
+    #11243a;
+  border: 1px solid #ffffff19;
+}
+
+.final-card h2 {
+  font-size: clamp(27px, 6vw, 43px);
+  margin-bottom: 15px;
+}
+
+.final-card p {
+  color: #c3d0de;
+  margin: 9px 0;
+}
+
+.quote {
+  font-size: 17px;
+  font-style: italic;
+  color: #fff !important;
+  margin: 25px auto !important;
+  max-width: 600px;
+}
+
+.jai-hind {
+  color: var(--saffron);
+  font-size: 25px;
+  font-weight: 900;
+  margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  border-top: 1px solid var(--border);
+  padding: 30px 15px;
+  color: #8799ae;
+  font-size: 13px;
+}
+
+footer strong { color: white; }
+
+/* TOAST */
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 100px);
+  background: #eaf8ee;
+  color: #102a1a;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-weight: 800;
+  z-index: 200;
+  opacity: 0;
+  transition: .3s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:700px) {
+  .rules-grid { grid-template-columns: 1fr; }
+  .admin-grid { grid-template-columns: 1fr 1fr; }
+  .nav-inner { min-height: 65px; }
+  .logo { font-size: 17px; }
+  .btn { padding: 9px 11px; font-size: 12px; }
+  .hero { min-height: 520px; }
+}
+
+@media(max-width:420px) {
+  .admin-grid { grid-template-columns: 1fr; }
+  .nav-actions .print-btn { display: none; }
+}
+
+/* PRINT */
+
+@media print {
+  body {
+    background: white !important;
+    color: #111 !important;
+  }
+
+  body::before, nav, .hero-buttons, .copy-btn, footer {
+    display: none !important;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 20px 0;
+  }
+
+  .hero h1, .section-heading h2, .rule-card h3,
+  .admin-card h3, .final-card h2 {
+    color: #111 !important;
+  }
+
+  .hero p, .section-heading p, .rule-card li,
+  .admin-card p, .final-card p, .step p {
+    color: #333 !important;
+  }
+
+  .rule-card, .admin-card, .final-card,
+  .consequence-box, .code-box, .step {
+    background: white !important;
+    border: 1px solid #bbb !important;
+    break-inside: avoid;
+  }
+
+  section { padding: 20px 0; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">🇮🇳 THE <span>INDIANS</span></div>
+
+    <div class="nav-actions">
+      <button class="btn print-btn" onclick="window.print()">
+        🖨️ Print
+      </button>
+      <button class="btn btn-primary copy-btn" onclick="copyRules()">
+        📋 Copy Rules
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+  <div class="container">
+    <div class="flag-line"></div>
+
+    <div class="badge">✦ OFFICIAL COMMUNITY DOCUMENT ✦</div>
+
+    <h1>THE <span>INDIANS</span></h1>
+
+    <h2 style="font-size:clamp(20px,4vw,29px);margin-top:12px;">
+      🇮🇳 OFFICIAL GROUP RULEBOOK
+    </h2>
+
+    <p>
+      Welcome to THE INDIANS! A community built on friendship,
+      entertainment, discussions, knowledge sharing and unity.
+      Every member is expected to follow these rules.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#rules" style="text-decoration:none">
+        <button class="btn btn-primary">📜 Explore Rules ↓</button>
+      </a>
+      <a href="#administration" style="text-decoration:none">
+        <button class="btn">👑 Administration</button>
+      </a>
+    </div>
+
+    <div class="hero-note">
+      UNITY • RESPECT • DISCIPLINE • BROTHERHOOD
+    </div>
+  </div>
+</header>
+
+<!-- RULES -->
+
+<section id="rules">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <small>THE COMMUNITY GUIDELINES</small>
+      <h2>📜 Official Rules</h2>
+      <p>10 Rules. One Community. One Standard.</p>
+    </div>
+
+    <div class="rules-grid">
+
+      <article class="rule-card reveal" style="--accent:#ff9933">
+        <div class="rule-top">
+          <div class="rule-icon">🤝</div>
+          <div>
+            <div class="rule-number">RULE 01</div>
+            <h3>RESPECT EVERYONE</h3>
+          </div>
+        </div>
+        <ul>
+          <li>Respect every member of the group.</li>
+          <li>No abusing, insulting or disrespecting anyone.</li>
+          <li>No personal attacks or unnecessary arguments.</li>
+          <li>Treat everyone equally.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card reveal" style="--accent:#42a5ff">
+        <div class="rule-top">
+          <div class="rule-icon">🚫</div>
+          <div>
+            <div class="rule-number">RULE 02</div>
+            <h3>NO SPAM</h3>
+          </div>
+        </div>
+        <ul>
+          <li>No unnecessary message flooding.</li>
+          <li>No repeated stickers, GIFs or emojis.</li>
+          <li>Avoid sending irrelevant links.</li>
+          <li>Don't disturb the group with continuous messages.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card reveal" style="--accent:#43c77a">
+        <div class="rule-top">
+          <div class="rule-icon">🫂</div>
+          <div>
+            <div class="rule-number">RULE 03</div>
+            <h3>UNITY & BROTHERHOOD</h3>
+          </div>
+        </div>
+        <ul>
+          <li>Support each other.</li>
+          <li>Don't create fights between members.</li>
+          <li>No discrimination based on religion, caste, language or region.</li>
+          <li>Maintain unity and friendship.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card reveal" style="--accent:#9b8cff">
+        <div class="rule-top">
+          <div class="rule-icon">🔒</div>
+          <div>
+            <div class="rule-number">RULE 04</div>
+            <h3>PRIVACY & SECURITY</h3>
+          </div>
+        </div>
+        <ul>
+          <li>Don't share anyone's personal information.</li>
+          <li>Don't leak private chats or screenshots without permission.</li>
+          <li>Don't misuse members' photos or information.</li>
+          <li>Respect everyone's privacy.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card reveal" style="--accent:#ff6464">
+        <div class="rule-top">
+          <div class="rule-icon">⚠️</div>
+          <div>
+            <div class="rule-number">RULE 05</div>
+            <h3>NO FAKE INFORMATION</h3>
+          </div>
+        </div>
+        <ul>
+          <li>Don't spread fake news or rumours.</li>
+          <li>Verify information before sharing.</li>
+          <li>No misleading links or suspicious messages.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card reveal" style="--accent:#f2ca55">
+        <div class="rule-top">
+          <div class="rule-icon">💬</div>
+          <div>
+            <div class="rule-number">RULE 06</div>
+            <h3>GROUP DISCIPLINE</h3>
+          </div>
+        </div>
+        <ul>
+          <li>Keep conversations meaningful and friendly.</li>
+          <li>Avoid unnecessary controversies.</li>
+          <li>Don't tag everyone without a valid reason.</li>
+          <li>Follow the instructions of group admins.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card reveal" style="--accent:#ff9933">
+        <div class="rule-top">
+          <div class="rule-icon">👑</div>
+          <div>
+            <div class="rule-number">RULE 07</div>
+            <h3>ADMIN AUTHORITY</h3>
+          </div>
+        </div>
+        <ul>
+          <li>Admins are responsible for maintaining discipline.</li>
+          <li>Members must cooperate with admins.</li>
+          <li>Admins can remove inappropriate messages.</li>
+          <li>Repeated rule violations may result in warnings or removal.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card reveal" style="--accent:#42a5ff">
+        <div class="rule-top">
+          <div class="rule-icon">🎯</div>
+          <div>
+            <div class="rule-number">RULE 08</div>
+            <h3>GROUP PURPOSE</h3>
+          </div>
+        </div>
+        <ul>
+          <li>Share knowledge, ideas and interesting content.</li>
+          <li>Participate in healthy discussions.</li>
+          <li>Enjoy games, jokes and friendly conversations.</li>
+          <li>Make the community better together.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card reveal" style="--accent:#ff6464">
+        <div class="rule-top">
+          <div class="rule-icon">⚖️</div>
+          <div>
+            <div class="rule-number">RULE 09</div>
+            <h3>CONSEQUENCES</h3>
+          </div>
+        </div>
+        <ul>
+          <li>First Warning — Friendly reminder.</li>
+          <li>Second Warning — Final warning.</li>
+          <li>Third Violation — Temporary removal or permanent removal, depending on severity.</li>
+          <li>Serious violations may result in immediate removal.</li>
+        </ul>
+      </article>
+
+      <article class="rule-card reveal" style="--accent:#43c77a">
+        <div class="rule-top">
+          <div class="rule-icon">🏆</div>
+          <div>
+            <div class="rule-number">RULE 10</div>
+            <h3>THE INDIANS CODE</h3>
+          </div>
+        </div>
+        <ul>
+          <li>🇮🇳 Unity</li>
+          <li>🤝 Respect</li>
+          <li>🛡️ Loyalty</li>
+          <li>🧠 Intelligence</li>
+          <li>⚖️ Discipline</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONSEQUENCES -->
+
+<section>
+  <div class="container">
+    <div class="section-heading reveal">
+      <small>FAIRNESS & RESPONSIBILITY</small>
+      <h2>⚖️ Warning System</h2>
+    </div>
+
+    <div class="consequence-box reveal">
+      <h3>Violation of group rules may result in:</h3>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <p><strong>First Warning</strong><br>Friendly reminder.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">02</div>
+          <p><strong>Second Warning</strong><br>Final warning.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">03</div>
+          <p><strong>Third Violation</strong><br>Temporary or permanent removal, depending on severity.</p>
+        </div>
+      </div>
+
+      <p style="color:#ffb66f;margin-top:20px;font-size:14px;">
+        ⚠️ Serious violations may result in immediate removal.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CODE -->
+
+<section>
+  <div class="container">
+    <div class="section-heading reveal">
+      <small>OUR IDENTITY</small>
+      <h2>🏆 The Indians Code</h2>
+    </div>
+
+    <div class="code-box reveal">
+      <h2>FIVE PRINCIPLES. ONE COMMUNITY.</h2>
+
+      <div class="code-items">
+        <div class="code-item">🇮🇳 UNITY</div>
+        <div class="code-item">🤝 RESPECT</div>
+        <div class="code-item">🛡️ LOYALTY</div>
+        <div class="code-item">🧠 INTELLIGENCE</div>
+        <div class="code-item">⚖️ DISCIPLINE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMINISTRATION -->
+
+<section id="administration">
+  <div class="container">
+    <div class="section-heading reveal">
+      <small>THE PEOPLE BEHIND THE COMMUNITY</small>
+      <h2>👑 Administration</h2>
+      <p>Two friends. One community. One vision.</p>
+    </div>
+
+    <div class="admin-grid">
+
+      <div class="admin-card reveal">
+        <div class="admin-avatar">👑</div>
+        <h3>ANSHU</h3>
+        <p>Group Administration</p>
+        <span class="admin-label">THE INDIANS</span>
+      </div>
+
+      <div class="admin-card reveal">
+        <div class="admin-avatar">🛡️</div>
+        <h3>ASHISH</h3>
+        <p>Group Administration</p>
+        <span class="admin-label">THE INDIANS</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL MESSAGE -->
+
+<section>
+  <div class="container">
+    <div class="final-card reveal">
+      <h2>❤️ WE ARE THE INDIANS! 🇮🇳</h2>
+
+      <p>We believe in unity, respect, friendship and discipline.</p>
+
+      <p class="quote">
+        "A strong community is not built by numbers,
+        but by the character of its members."
+      </p>
+
+      <h3 style="letter-spacing:2px;margin-top:25px;">
+        ONE GROUP. ONE COMMUNITY. ONE UNITY.
+      </h3>
+
+      <div class="jai-hind">🇮🇳 JAI HIND! 🇮🇳</div>
+
+      <p style="margin-top:18px;font-weight:700;">
+        — THE INDIANS ADMINISTRATION
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>🇮🇳 THE INDIANS</strong>
+  <p>Official Group Rulebook</p>
+  <p>Designed for Unity • Respect • Discipline</p>
+  <p style="margin-top:12px;">© THE INDIANS COMMUNITY</p>
+</footer>
+
+<div class="toast" id="toast">✅ Rulebook copied successfully!</div>
+
+<script>
+
+/* COPY RULEBOOK */
+
+const rulebookText = `🇮🇳 THE INDIANS 🇮🇳
+
+OFFICIAL GROUP RULEBOOK
+
+Welcome to THE INDIANS!
+
+This group is created for friendship, entertainment, discussions, knowledge sharing and unity.
+
+📜 RULE 1 — RESPECT EVERYONE
+- Respect every member of the group.
+- No abusing, insulting or disrespecting anyone.
+- No personal attacks or unnecessary arguments.
+- Treat everyone equally.
+
+🚫 RULE 2 — NO SPAM
+- No unnecessary message flooding.
+- No repeated stickers, GIFs or emojis.
+- Avoid sending irrelevant links.
+- Don't disturb the group with continuous messages.
+
+🤝 RULE 3 — UNITY & BROTHERHOOD
+- Support each other.
+- Don't create fights between members.
+- No discrimination based on religion, caste, language or region.
+- Maintain unity and friendship.
+
+🔒 RULE 4 — PRIVACY & SECURITY
+- Don't share anyone's personal information.
+- Don't leak private chats or screenshots without permission.
+- Don't misuse members' photos or information.
+- Respect everyone's privacy.
+
+⚠️ RULE 5 — NO FAKE INFORMATION
+- Don't spread fake news or rumours.
+- Verify information before sharing.
+- No misleading links or suspicious messages.
+
+💬 RULE 6 — GROUP DISCIPLINE
+- Keep conversations meaningful and friendly.
+- Avoid unnecessary controversies.
+- Don't tag everyone without a valid reason.
+- Follow the instructions of group admins.
+
+👑 RULE 7 — ADMIN AUTHORITY
+- Admins are responsible for maintaining discipline.
+- Members must cooperate with admins.
+- Admins can remove inappropriate messages.
+- Repeated rule violations may result in warnings or removal.
+
+🎯 RULE 8 — GROUP PURPOSE
+- Share knowledge, ideas and interesting content.
+- Participate in healthy discussions.
+- Enjoy games, jokes and friendly conversations.
+- Make the community better together.
+
+⚖️ RULE 9 — CONSEQUENCES
+1. First Warning — Friendly reminder.
+2. Second Warning — Final warning.
+3. Third Violation — Temporary removal or permanent removal, depending on severity.
+Serious violations may result in immediate removal.
+
+🏆 RULE 10 — THE INDIANS CODE
+🇮🇳 Unity
+🤝 Respect
+🛡️ Loyalty
+🧠 Intelligence
+⚖️ Discipline
+
+❤️ FINAL MESSAGE
+
+WE ARE THE INDIANS! 🇮🇳
+
+We believe in unity, respect, friendship and discipline.
+
+"A strong community is not built by numbers, but by the character of its members."
+
+ONE GROUP. ONE COMMUNITY. ONE UNITY.
+
+🇮🇳 JAI HIND! 🇮🇳
+
+— THE INDIANS ADMINISTRATION
+
+Group Administration:
+ANSHU & ASHISH`;
+
+/* COPY BUTTON */
+
+async function copyRules() {
+  try {
+    await navigator.clipboard.writeText(rulebookText);
+    showToast("✅ Rulebook copied successfully!");
+  } catch (error) {
+    const area = document.createElement("textarea");
+    area.value = rulebookText;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    showToast("✅ Rulebook copied!");
+  }
+}
+
+/* TOAST */
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+
+/* SCROLL ANIMATION */
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
