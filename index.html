@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Rule Differentiator</title>
+    
+    <!-- Load PyScript so the browser can run Python -->
+    <link rel="stylesheet" href="https://pyscript.net" />
+    <script type="module" src="https://pyscript.net"></script>
+</head>
+<body style="font-family: sans-serif; max-width: 400px; margin: 40px auto; padding: 0 20px;">
+
+    <h2>Derivative Calculator</h2>
+    
+    <label>Constant:</label><br>
+    <input id="constant" type="number" placeholder="e.g. 4" style="width: 100%; padding: 8px; margin-bottom: 12px;"><br>
+    
+    <label>Variable:</label><br>
+    <input id="variable" type="text" value="x" style="width: 100%; padding: 8px; margin-bottom: 12px;"><br>
+    
+    <label>Power:</label><br>
+    <input id="power" type="number" placeholder="e.g. 3" style="width: 100%; padding: 8px; margin-bottom: 16px;"><br>
+    
+    <button py-click="calculate" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">Differentiate</button>
+
+    <h3 id="question" style="margin-top: 24px;"></h3>
+    <h3 id="answer" style="color: #0b57d0;"></h3>
+
+    <!-- Your Python Code -->
+    <script type="py">
+        from pyscript import document
+
+        def calculate(event):
+            c_val = document.querySelector("#constant").value
+            v_val = document.querySelector("#variable").value
+            p_val = document.querySelector("#power").value
+
+            # Stop if any box is left empty
+            if not c_val or not v_val or not p_val:
+                document.querySelector("#question").innerText = "Please fill in all fields."
+                document.querySelector("#answer").innerText = ""
+                return
+
+            superscript = str.maketrans("0123456789x-", "⁰¹²³⁴⁵⁶⁷⁸⁹ˣ⁻")
+            
+            constant = int(c_val)
+            variable = v_val
+            power = int(p_val)
+
+            powerQues = str(power).translate(superscript)
+            constant2 = constant * power
+            power2 = power - 1
+            powersub = str(power2).translate(superscript)
+
+            document.querySelector("#question").innerText = f"Question = {constant}{variable}{powerQues}"
+            document.querySelector("#answer").innerText = f"Answer = {constant2}{variable}{powersub}"
+    </script>
+
+</body>
+</html>
